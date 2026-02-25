@@ -1,0 +1,220 @@
+% !TEX program = lualatex
+\documentclass[14pt,landscape]{extarticle}
+
+% --- Page setup ---
+\usepackage[a4paper,margin=1cm]{geometry}
+\usepackage{paracol}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,patterns}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{lipsum} %Can be deleted
+
+% ================== Font Setup ==================
+\newfontfamily{\UGentPannoText}{UGentPannoText}[
+  Path = Fonts/truetype/,
+  Extension = .ttf,
+  UprightFont = *-Normal,
+  BoldFont    = *-SemiBold,
+  FontFace = {md}{n}{*-Medium},         % medium upright
+]
+\newcommand{\textmedium}[1]{{\fontseries{md}\selectfont #1}}
+
+% ================== Colors ==================
+\definecolor{ugentblue}{cmyk}{1,.4,0,0}
+\definecolor{feaaccent}{cmyk}{.49,.13,0,0}
+
+% ================== Document Settings ==================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+% Increase column separation
+\setlength{\columnsep}{1.8cm}
+
+\begin{document}
+\UGentPannoText
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% PAGE 1 %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Equal columns
+\setlength{\columnsep}{10mm}
+\setcolumnwidth{
+    0.33\textwidth,
+    0.33\textwidth,
+    0.33\textwidth
+}
+\begin{paracol}{3}
+
+% -------- Column 1 --------
+{\color{ugentblue}\bfseries\large Research Summary}
+
+\lipsum[1-2]
+
+\switchcolumn
+
+% -------- Column 2 --------
+{\color{ugentblue}\bfseries\large Short CV}
+
+\lipsum[3-4]
+
+\switchcolumn
+
+% -------- Column 3 --------
+\includegraphics[trim={7.5mm 7.442mm 10.284mm 7.443mm},clip,height=10mm]{Figures/icon_UGent_EA_EN_CMYK_color.eps}
+
+\vspace{3mm}
+
+\begin{center}
+\begin{tikzpicture}
+\node[fill=feaaccent, text=white, text width=0.9\linewidth, 
+      align=center, inner sep=10pt, rounded corners=3pt, minimum height=120mm] {
+      \setlength{\parskip}{12pt}
+    You are cordially invited to the public defense of
+    
+    {\Large\textbf{Jaime Roelandts}}
+    
+    taking place on
+    
+    \textbf{Monday, January 1st at 00h00}
+    
+    in
+    
+    \href{https://maps.app.goo.gl/uqq9JzVbutofr4XY9}{\textbf{Auditorium 1,\\ iGent,\\ Technologiepark-Zwijnaarde 126,\\ 9052 Gent}}
+
+    You are also invited to the\\ reception after the defense\\ taking place in Foyer 12.1, iGent.
+};
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+
+\includegraphics[trim={7.404mm 7.442mm 10.71mm 5.705mm},clip,height=25mm]{Figures/logo_UGent_EN_CMYK_color.eps}
+
+\end{paracol}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%% PAGE 2 %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Custom widths:
+% 0.30 fixed third column
+% Wider middle column
+\setcolumnwidth{
+    0.30\textwidth,
+    0.36\textwidth,
+    0.33\textwidth
+}
+\begin{paracol}{3}
+
+% -------- Column 1 --------
+{\color{ugentblue}\bfseries\large Supervisors}
+
+\href{https://users.elis.ugent.be/~leeckhou/}{Prof. Lieven Eeckhout\\ Ghent University, Belgium}
+
+\href{https://ugent.be}{Prof. Alice Example\\ Ghent University, Belgium}
+
+\vspace{5mm}
+{\color{ugentblue}\bfseries\large Examination Committee}
+
+\href{https://ugent.be}{Prof. Bob Example (chair)\\ Ghent University, Belgium}
+
+\href{https://ugent.be}{Prof. Charlotte Example\\ Ghent University, Belgium}
+
+\href{https://ugent.be}{Prof. David Example\\ Affiliation, Country}
+
+\href{https://ugent.be}{Prof. Eva Example\\ Affiliation, Country}
+
+\href{https://ugent.be}{Prof. Frederic Example\\ Affiliation, Country}
+
+\vspace{5mm}
+{\color{ugentblue}\bfseries\large Registration Links}
+\begin{itemize}[leftmargin=0pt,label=\relax]
+
+\item \includegraphics[width=14pt]{Figures/form-svgrepo-com.eps}\hspace{0.6em}
+\href{https://ugent.be}{Confirm your attendance}
+
+\item \includegraphics[width=14pt]{Figures/mail-svgrepo-com.eps}\hspace{0.6em}
+\href{mailto:your.email@ugent.be}{your.email@ugent.be}
+
+\item \includegraphics[width=14pt]{Figures/internet-svgrepo-com.eps}\hspace{0.6em}
+%Fill-in-webiste below
+\href{https://www.ugent.be/nl/agenda/doctoraten/20260318-TW06}{Event details on the UGent website}
+
+\item \includegraphics[width=14pt]{Figures/microsoft-teams-svgrepo-com.eps}\hspace{0.6em}
+\href{https://ugent.be}{Join the defense online}
+
+\end{itemize}
+
+
+
+\switchcolumn
+
+% -------- Column 2 (wider) --------
+{\color{ugentblue}\bfseries\large Location}
+
+\href{https://maps.app.goo.gl/uqq9JzVbutofr4XY9}{Auditorium 1,\\
+iGent,\\
+Technologiepark-Zwijnaarde 126,\\
+9052 Gent
+}
+
+The iGent tower is marked in blue on the map below. It is easily accessible by bike, with bicycle parking available directly in front of the building. The campus can also be reached by bus from the station via lines 50 or 70 (stop ''\mbox{Zwijnaarde} Technologiepark''). Visitors arriving by car may use the parking tower marked in red; please provide your name and license plate in advance to obtain access to the site.
+
+\begin{tikzpicture}
+\node[inner sep=0pt, outer sep=0pt, fill=gray!5, rounded corners=10pt] (map) 
+{\includegraphics[width=\linewidth]{Figures/map_techlane.png}};
+
+%To change the recangle position, change the numbers between the exclamantion points (!). This is the relative position between (A)!and!(B). For example: (map.west)!0.30!(map.east) means 30% from the west to the east of the map.
+% The first element (west->east) is for the x-value, and then south -> north is the y-value.
+\draw[ugentblue, line width=3pt, rounded corners=1pt] 
+    ({$(map.west)!0.30!(map.east)$}|-{$(map.south)!0.72!(map.north)$})
+    rectangle 
+    ({$(map.west)!0.36!(map.east)$}|-{$(map.south)!0.79!(map.north)$});
+
+\draw[red, line width=3pt, rounded corners=1pt] 
+    ({$(map.west)!0.60!(map.east)$}|-{$(map.south)!0.62!(map.north)$}) 
+    rectangle 
+    ({$(map.west)!0.66!(map.east)$}|-{$(map.south)!0.56!(map.north)$});
+\end{tikzpicture}
+{\footnotesize (More information at: \url{www.techlane.be})}
+
+\switchcolumn
+
+% -------- Column 3 (fixed proportion) --------
+\includegraphics[trim={7.5mm 7.442mm 10.284mm 7.443mm},clip,height=10mm]{Figures/icon_UGent_EA_EN_CMYK_color.eps}
+
+\vspace{3mm}
+
+\begin{center}
+\begin{tikzpicture}
+\node[fill=feaaccent, text=white, text width=0.9\linewidth, 
+      align=center, inner sep=10pt, rounded corners=3pt, minimum height=120mm] (outer) {
+      Invitation for the public PhD defense of\\[0.5cm]
+      {\Large\textbf{Jaime Roelandts}}\\[3.5cm]
+      ~
+};
+
+\node[fill=ugentblue, text=white, text width=0.75\linewidth, 
+      align=center, inner sep=8pt, rounded corners=3pt, minimum height=50mm,
+      anchor=south west] at (outer.south west) {
+      Sustainable Acceleration of Irregular Applications on Low-Power Processors\\[0.5cm]
+      Duurzame optimalisatie van irreguliere applicaties op laagvermogenprocessoren
+};
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+
+\includegraphics[trim={7.404mm 7.442mm 10.71mm 5.705mm},clip,height=25mm]{Figures/logo_UGent_EN_CMYK_color.eps}
+
+\end{paracol}
+
+\end{document}
